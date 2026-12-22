@@ -1,0 +1,68 @@
+import type { CollectionKey } from "@/lib/types";
+
+/**
+ * فیلدهای مجاز هر بخش. تغییرهایی که نام فیلد ناشناخته دارند رد می‌شوند،
+ * تا کاربر نتواند با یک درخواست دستی ساختار داده را عوض کند.
+ */
+export const FIELD_RULES: Record<CollectionKey | "settings", readonly string[]> = {
+  patients: [
+    "id",
+    "code",
+    "firstName",
+    "lastName",
+    "nationalId",
+    "phone",
+    "gender",
+    "birthDate",
+    "insuranceId",
+    "address",
+    "notes",
+    "createdAt",
+  ],
+  doctors: ["id", "name", "specialtyId", "phone", "visitsFee", "active"],
+  specialties: ["id", "name"],
+  staff: ["id", "name", "role", "phone", "active"],
+  drugs: ["id", "name", "form", "unit", "price", "stock", "minStock"],
+  services: ["id", "name", "group", "price", "insurable"],
+  insurances: ["id", "name", "basic", "share"],
+  visits: [
+    "id",
+    "patientId",
+    "doctorId",
+    "date",
+    "complaint",
+    "diagnosis",
+    "notes",
+    "services",
+    "drugs",
+    "status",
+  ],
+  appointments: ["id", "patientId", "doctorId", "date", "time", "queueNo", "status", "note"],
+  invoices: [
+    "id",
+    "no",
+    "patientId",
+    "date",
+    "items",
+    "doctorId",
+    "insuranceId",
+    "supplementalId",
+    "paid",
+    "status",
+  ],
+  stockMoves: ["id", "drugId", "type", "qty", "date", "note"],
+  cities: ["id", "name"],
+  jobs: ["id", "name"],
+  banks: ["id", "name"],
+  contracts: ["id", "name", "type", "phone"],
+  settings: [
+    "clinicName",
+    "phone",
+    "address",
+    "manager",
+    "smsEnabled",
+    "paperWidth",
+    "queueCounter",
+    "invoiceCounter",
+  ],
+};

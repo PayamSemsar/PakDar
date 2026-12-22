@@ -1,0 +1,54 @@
+# وابستگی‌ها
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# خروجی ساخت
+.next/
+out/
+release/
+dist/
+build/icon.icns
+build/icon.ico
+*.tsbuildinfo
+
+# داده درمانگاه و پشتیبان‌ها — هرگز در گیت نباشد
+data/
+/data/
+data/db.json
+data/db.previous.json
+data/users.json
+data/secret.txt
+data/audit.log
+data/insurance.json
+data/insurance.key
+data/backups/
+
+# متغیرهای محیطی و کلیدها
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# لاگ و فایل موقت
+*.log
+npm-debug.log*
+*.tmp
+*.swp
+
+# سیستم‌عامل و ویرایشگر
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# تست و پوشش
+coverage/
+.nyc_output/

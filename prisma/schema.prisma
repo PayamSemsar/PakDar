@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// لاگ استعلام بیمه. کد ملی همیشه ماسک‌شده ذخیره می‌شود.
+model InsuranceInquiryLog {
+  id           Int      @id @default(autoincrement())
+  createdAt    DateTime @default(now())
+  userId       String?  @db.VarChar(64)
+  username     String?  @db.VarChar(64)
+  role         String?  @db.VarChar(32)
+  insurer      String   @db.VarChar(32)
+  nationalId   String   @db.VarChar(32)
+  birthDate    String?  @db.VarChar(32)
+  ok           Boolean
+  eligible     Boolean?
+  source       String?  @db.VarChar(16)
+  message      String?  @db.Text
+  errorCode    String?  @db.VarChar(64)
+  errorMessage String?  @db.Text
+
+  @@index([createdAt])
+  @@index([nationalId])
+  @@index([insurer, createdAt])
+  @@index([username, createdAt])
+  @@index([ok, createdAt])
+  @@map("insurance_inquiry_logs")
+}
